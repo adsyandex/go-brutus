@@ -50,26 +50,26 @@ go run main.go test.log
 ```
 
 ## Запуск на реальном логе
-# Windows CMD / PowerShell
+## Windows CMD / PowerShell
 ```go
 go run main.go C:\logs\auth.log
 ```
-# Git Bash / Linux / WSL
+## Git Bash / Linux / WSL
 ```go
 go run main.go /c/logs/auth.log
 ```
 
 ## Фильтрация результатов
 ## jq (Linux / macOS / Git Bash / Windows с jq)
-#  Найти все события с конкретного IP:
+##  Найти все события с конкретного IP:
 ```go
 go run main.go auth.log | jq 'select(.src_ip == "65.2.161.68")'
 ```
-# Найти успешные/неуспешные входы:
+## Найти успешные/неуспешные входы:
 ```go
 go run main.go auth.log | jq 'select(.result != null)'
 ```
-# Оставить только ключевые поля:
+## Оставить только ключевые поля:
 ```go
 go run main.go auth.log | jq '{timestamp, user, src_ip, result, port}'
 ```
@@ -85,7 +85,7 @@ go run main.go C:\logs\auth.log | findstr "65.2.161.68"
 ```go
 go test -v
 ```
-### Ожидаемый результат:
+## Ожидаемый результат:
 ```bash
 === RUN   TestParseLine
 --- PASS: TestParseLine (0.00s)
