@@ -45,13 +45,13 @@ go mod download
 ```
 
 ## Запуск на тестовом логе:
-```bash
+```go
 go run main.go test.log
 ```
 
 ## Запуск на реальном логе
 # Windows CMD / PowerShell
-```bash
+```go
 go run main.go C:\logs\auth.log
 ```
 # Git Bash / Linux / WSL
@@ -60,29 +60,29 @@ go run main.go /c/logs/auth.log
 ```
 
 ## Фильтрация результатов
-### jq (Linux / macOS / Git Bash / Windows с jq)
-####  Найти все события с конкретного IP:
-```bash
+## jq (Linux / macOS / Git Bash / Windows с jq)
+#  Найти все события с конкретного IP:
+```go
 go run main.go auth.log | jq 'select(.src_ip == "65.2.161.68")'
 ```
-#### Найти успешные/неуспешные входы:
-```bash
+# Найти успешные/неуспешные входы:
+```go
 go run main.go auth.log | jq 'select(.result != null)'
 ```
-#### Оставить только ключевые поля:
-```bash
+# Оставить только ключевые поля:
+```go
 go run main.go auth.log | jq '{timestamp, user, src_ip, result, port}'
 ```
 ## Windows PowerShell
-```bash
+```go
 go run main.go C:\logs\auth.log | findstr "65.2.161.68"
 ```
 ## Windows CMD
-```bash
+```go
 go run main.go C:\logs\auth.log | findstr "65.2.161.68"
 ```
 ## Тесты
-```bash
+```go
 go test -v
 ```
 ### Ожидаемый результат:
