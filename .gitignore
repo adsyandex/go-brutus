@@ -1,1 +1,10 @@
 *.log 
+# Скомпилированные бинарники
+go-brutus-windows-amd64.exe
+go-brutus-linux-amd64
+*.exe
+
+# Временные файлы Go
+*.test
+*.out
+.tmp/
